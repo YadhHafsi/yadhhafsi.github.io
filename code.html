@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code — Yadh Hafsi</title>
+<meta name="description" content="Open-source code accompanying the research papers of Yadh Hafsi: reinforcement learning for optimal execution, distributionally robust MDPs, and McKean–Vlasov generative modeling.">
+<link rel="canonical" href="https://yadhhafsi.github.io/code.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yadh Hafsi">
+<meta property="og:title" content="Code — Yadh Hafsi">
+<meta property="og:description" content="Open-source code accompanying the research papers of Yadh Hafsi: reinforcement learning for optimal execution, distributionally robust MDPs, and McKean–Vlasov generative modeling.">
+<meta property="og:url" content="https://yadhhafsi.github.io/code.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+.repo{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:24px 26px;margin-bottom:18px}
+.repo .rname{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.repo .rname .lang{margin-left:10px;font-weight:500;color:var(--ink-3);font-size:12.5px}
+.repo .paper{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.35;margin-top:6px}
+.repo .paper a{color:var(--ink)} .repo .paper a:hover{color:var(--accent)}
+.repo .desc{margin-top:8px;font-size:15px;color:var(--ink-2)}
+.repo .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.repo .actions a{border:1px solid var(--rule);padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.repo .actions a:hover{border-color:var(--accent-soft);color:var(--accent);text-decoration:none}
+.repo .fig{margin-top:16px;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:10px;display:block}
+.repo .fig img{width:100%;display:block;border-radius:6px}
+.repo .figcap{margin-top:8px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.toy{margin-top:16px;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:12px}
+.toy canvas{display:block;width:100%}
+.toy .ctrl{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.toy .ctrl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.toy .ctrl button{border:1px solid var(--rule);background:var(--bg);padding:5px 14px;border-radius:99px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.toy .ctrl button:hover{border-color:var(--accent-soft);color:var(--accent)}
+.toy .ctrl select{border:1px solid var(--rule);background:var(--bg);padding:4px 10px;border-radius:99px;font-size:13px;color:var(--ink-2)}
+.toy .ctrl label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.toy .ctrl .val{font-variant-numeric:tabular-nums;color:var(--ink-3);min-width:64px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="name" href="index.html">Yadh Hafsi</a>
+  <a class="lnk" href="index.html">Home</a>
+  <a class="lnk" href="research.html">Research</a>
+  <a class="lnk active" href="code.html">Code</a>
+  <a class="lnk" href="teaching.html">Teaching</a>
+  <a class="lnk" href="talks.html">Talks</a>
+  <a class="lnk" href="contact.html">Contact</a>
+</div></nav>
+
+<header class="pagehead"><div class="wrap">
+  <h1>Code</h1>
+  <div class="rulewrap"></div>
+</div></header>
+
+<main><div class="wrap">
+  <p style="color:var(--ink-2);margin-bottom:28px">Open-source implementations accompanying my research papers.</p>
+
+  <div class="repo">
+    <div class="rname">YadhHafsi/Optimal-Execution-with-Reinforcement-Learning-in-a-Multi-Agent-Market-Simulator<span class="lang">Python</span></div>
+    <div class="paper"><a href="https://ieeexplore.ieee.org/abstract/document/11467851">Optimal Execution with Reinforcement Learning in a Multi-Agent Market Simulator</a></div>
+    <div class="desc">ABIDES-Gym execution environment, DQN training, baselines (TWAP, passive, random), out-of-sample evaluation across five market scenarios, figures and trained policies.</div>
+    <div class="actions">
+      <a href="https://github.com/YadhHafsi/Optimal-Execution-with-Reinforcement-Learning-in-a-Multi-Agent-Market-Simulator">View on GitHub</a>
+      <a href="https://arxiv.org/abs/2411.06389">Paper (arXiv)</a>
+    </div>
+    <div class="toy">
+      <canvas id="toy-exec" height="270"></canvas>
+      <div class="ctrl">
+        <span>price trend</span>
+        <select id="toy-exec-drift"><option value="random">random</option><option value="up">up</option><option value="down">down</option><option value="none">none</option></select>
+        <button id="toy-exec-new">New sample path</button>
+      </div>
+      <span class="figcap">Illustrative (stylised random walk, not simulator output): buying a fixed order over the window, TWAP spreads it evenly; a schedule that tilts within a corridor buys faster after price rises and slower after falls. In this toy model it saves about 2 price units per share on average when a trend persists (up or down) and is break-even when there is none.</span>
+    </div>
+  </div>
+
+  <div class="repo">
+    <div class="rname">YadhHafsi/Policy-Gradient-Learning-for-Distributionally-Robust-Optimization<span class="lang">Python</span></div>
+    <div class="paper"><a href="https://arxiv.org/abs/2606.27610">Policy Gradient Learning for Distributionally Robust Markov Decision Processes under Wasserstein Ambiguity</a></div>
+    <div class="desc">Reference implementation of Algorithm&nbsp;1 of the paper. Reproduces all figures across four benchmarks: coin toss, inventory control, self-exciting bandits, and robust linear-quadratic control under Wasserstein ambiguity.</div>
+    <div class="actions">
+      <a href="https://github.com/YadhHafsi/Policy-Gradient-Learning-for-Distributionally-Robust-Optimization">View on GitHub</a>
+      <a href="https://arxiv.org/abs/2606.27610">Paper (arXiv)</a>
+    </div>
+    <div class="toy">
+      <canvas id="toy-dro" height="240"></canvas>
+      <div class="ctrl">
+        <span>Wasserstein radius</span>
+        <input type="range" id="toy-dro-rho" min="0" max="1" step="0.01" value="0.35">
+        <span class="val" id="toy-dro-lbl">ε = 0.35</span>
+      </div>
+      <span class="figcap">Interactive: grow the ambiguity ball and watch the adversary shift the model — the robust policy optimizes against the worst case P*.</span>
+    </div>
+  </div>
+
+  <div class="repo">
+    <div class="rname">murex/deep-mkv-gen<span class="lang">Python</span></div>
+    <div class="paper"><a href="https://arxiv.org/abs/2605.08928">Learning Generative Dynamics with Soft Law Constraints: A McKean–Vlasov FBSDE Approach</a></div>
+    <div class="desc">Official implementation of the Deep McKean–Vlasov generative model: learning generative dynamics for financial time series with soft law constraints via forward–backward SDEs.</div>
+    <div class="actions">
+      <a href="https://github.com/murex/deep-mkv-gen">View on GitHub</a>
+      <a href="https://arxiv.org/abs/2605.08928">Paper (arXiv)</a>
+    </div>
+    <div class="toy">
+      <canvas id="toy-mkv" height="240"></canvas>
+      <div class="ctrl">
+        <span>time</span>
+        <input type="range" id="toy-mkv-t" min="0" max="1" step="0.01" value="0.4">
+        <span class="val" id="toy-mkv-lbl">t = 0.40</span>
+        <label><input type="checkbox" id="toy-mkv-law" checked> soft law constraints</label>
+      </div>
+      <span class="figcap">Interactive: particles generated by the McKean–Vlasov dynamics — with law constraints on, the marginals are pinned to the prescribed law along the whole path, not just at the terminal time.</span>
+    </div>
+  </div>
+
+  <div class="repo">
+    <div class="rname">TomasEspana/qrm_optimal_execution<span class="lang">Jupyter Notebook</span></div>
+    <div class="paper"><a href="https://arxiv.org/abs/2511.15262">Reinforcement Learning in Queue-Reactive Models: Application to Optimal Execution</a></div>
+    <div class="desc">Implementation of the reinforcement-learning approach to optimal execution in a queue-reactive limit order book model, including the market simulator and training notebooks.</div>
+    <div class="actions">
+      <a href="https://github.com/TomasEspana/qrm_optimal_execution">View on GitHub</a>
+      <a href="https://arxiv.org/abs/2511.15262">Paper (arXiv)</a>
+    </div>
+    <div class="toy">
+      <canvas id="toy-qrm" height="260"></canvas>
+      <div class="ctrl">
+        <button id="toy-qrm-btn">Pause</button>
+        <button id="toy-qrm-exec">Send market sell order</button>
+      </div>
+      <span class="figcap">Interactive: a queue-reactive limit order book — arrival intensities depend on queue sizes; empty a best queue (or hit "sell") and the mid price moves.</span>
+    </div>
+  </div>
+
+  <div class="repo">
+    <div class="rname">YadhHafsi/Optimal-Execution-under-Incomplete-Information<span class="lang">Jupyter Notebook</span></div>
+    <div class="paper"><a href="https://arxiv.org/pdf/2411.04616">Optimal Execution under Incomplete Information</a></div>
+    <div class="desc">Numerical solvers and simulation experiments supporting the paper: optimal execution with partial information on liquidity, via stochastic filtering and control.</div>
+    <div class="actions">
+      <a href="https://github.com/YadhHafsi/Optimal-Execution-under-Incomplete-Information">View on GitHub</a>
+      <a href="https://arxiv.org/pdf/2411.04616">Paper (arXiv)</a>
+    </div>
+    <div class="toy">
+      <canvas id="toy-hawkes" height="240"></canvas>
+      <div class="ctrl">
+        <label><input type="checkbox" id="toy-hawkes-reveal"> reveal hidden regime</label>
+        <button id="toy-hawkes-new">New sample path</button>
+      </div>
+      <span class="figcap">Interactive: a self-exciting order flow whose baseline intensity switches with a hidden liquidity regime — the execution problem is solved under this partial information.</span>
+    </div>
+  </div>
+
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 Yadh Hafsi</span>
+  <span><a href="https://scholar.google.com/citations?user=r-_Ph0QAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.linkedin.com/in/yadh-hafsi-90352016a/">LinkedIn</a></span>
+</div></footer>
+
+<script src="assets/toys.js?v=3"></script>
+<script src="assets/analytics.js?v=2"></script>
+</body>
+</html>
